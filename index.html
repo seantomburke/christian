@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-11p" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11q" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -257,8 +257,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-11p"></script>
-    <script src="christian/layout.js?v=2026-12-11p"></script>
+    <script src="christian/slides.js?v=2026-12-11q"></script>
+    <script src="christian/layout.js?v=2026-12-11q"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -321,7 +321,7 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-11p"></script>
+    <script src="christian/impress2.js?v=2026-12-11q"></script>
     <script>
         var PHONE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
             (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820);
@@ -525,43 +525,32 @@
                 return !element.hasAttribute('loading') || element.getAttribute('loading') !== 'lazy';
             });
             
-            let loadedCount = 0;
+            // The overlay goes once every image has loaded or failed, or after 3 s, whichever
+            // comes first: opening the page at a slide mid-show must never leave it spinning
+            const pending = new Set(mediaElements.filter(el => !el.complete));
             const totalMedia = mediaElements.length;
-
-            function updateLoadingProgress() {
-                loadedCount++;
-                const progress = (loadedCount / totalMedia) * 100;
-                loadingBar.style.width = `${progress}%`;
-
-                if (loadedCount === totalMedia) {
-                    setTimeout(() => {
-                        loadingBarContainer.style.display = 'none';
-                        loadingOverlay.classList.add('hidden');
-                        // Remove the overlay from DOM after transition
-                        setTimeout(() => {
-                            loadingOverlay.remove();
-                        }, 500);
-                    }, 500);
-                }
-            }
-
-            mediaElements.forEach(element => {
-                if (element.complete) {
-                    updateLoadingProgress();
-                } else {
-                    element.addEventListener('load', updateLoadingProgress);
-                    element.addEventListener('error', updateLoadingProgress); // Handle failed loads
-                }
-            });
-
-            // If there are no non-lazy-loaded elements, hide the loading bar and overlay immediately
-            if (totalMedia === 0) {
-                loadingBarContainer.style.display = 'none';
-                loadingOverlay.classList.add('hidden');
+            let hidden = false;
+            function hideOverlay() {
+                if (hidden) return;
+                hidden = true;
+                loadingBar.style.width = '100%';
                 setTimeout(() => {
-                    loadingOverlay.remove();
-                }, 500);
+                    loadingBarContainer.style.display = 'none';
+                    loadingOverlay.classList.add('hidden');
+                    setTimeout(() => loadingOverlay.remove(), 500);
+                }, 300);
             }
+            function settled(el) {
+                pending.delete(el);
+                loadingBar.style.width = `${(totalMedia - pending.size) / Math.max(totalMedia, 1) * 100}%`;
+                if (pending.size === 0) hideOverlay();
+            }
+            pending.forEach(el => {
+                el.addEventListener('load', () => settled(el), { once: true });
+                el.addEventListener('error', () => settled(el), { once: true });
+            });
+            if (pending.size === 0) hideOverlay();
+            setTimeout(hideOverlay, 3000);
         });
     </script>
 
