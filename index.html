@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-10" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -178,8 +178,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-10"></script>
-    <script src="christian/layout.js?v=2026-12-10"></script>
+    <script src="christian/slides.js?v=2026-12-11"></script>
+    <script src="christian/layout.js?v=2026-12-11"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -242,7 +242,7 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-10"></script>
+    <script src="christian/impress2.js?v=2026-12-11"></script>
     <script>
         var api = impress();
         api.init();
@@ -257,101 +257,112 @@
                 s.classList.toggle('other-section', section != null && s.getAttribute('data-section') !== section);
             });
 
-            const video = (e.target).querySelector('video');
-            const image = (e.target).querySelector('img');
-
-            if (video != null) {
-                // Remove lazy loading attribute when this step is entered
-                if (video.hasAttribute('loading')) {
-                    video.removeAttribute('loading');
-                }
-                
-                if (image != null) {
-                    video.classList.remove('hidden');
-                    
-                    // Also remove lazy loading from image
-                    if (image.hasAttribute('loading')) {
-                        image.removeAttribute('loading');
-                    }
-                }
-                
-                // Ensure video plays and handle any autoplay restrictions
-                video.muted = true; // Mute to help with autoplay policies
-                var playPromise = video.play();
-                
-                if (playPromise !== undefined) {
-                    playPromise.catch(function(error) {
-                        console.log('Autoplay prevented: ' + error);
-                        // Add user interaction handler if autoplay is blocked
-                        function playVideoOnInteraction() {
-                            video.play();
-                            document.removeEventListener('click', playVideoOnInteraction);
-                            document.removeEventListener('keydown', playVideoOnInteraction);
-                        }
-                        
-                        document.addEventListener('click', playVideoOnInteraction, { once: true });
-                        document.addEventListener('keydown', playVideoOnInteraction, { once: true });
-                    });
-                }
-            }
         });
     </script>
-    <script type='text/javascript'>
-        console.log('starting script');
-
+    <script>
+        // Photos and clips, loaded so that a phone never holds more than it needs:
+        // - every photo starts as a small 400px version (enough for overviews);
+        // - the photos you are looking at are swapped for a 1280px version (phones)
+        //   or the 2000px original (larger screens), chosen by their size on screen,
+        //   and go back to the small version when you move on, which frees memory;
+        // - a clip gets a <video> only while its slide is shown, removed afterwards.
         (function () {
-            console.log('starting script');
+            var ROOT = 'christian/photos/';
+            var MOBILE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent);
+            var DPR = Math.min(window.devicePixelRatio || 1, 3);
+            var steps = Array.prototype.slice.call(document.querySelectorAll('#impress .step'));
+            var photos = steps.filter(function (s) { return s.classList.contains('photo-step'); });
 
-            document.querySelectorAll('.step').forEach((slide) => {
-                videoImage({
-                    id: slide.id,
-                    folderName: slide.getAttribute('data-folder'),
-                    imageName: slide.getAttribute('data-image-name'),
-                    videoName: slide.getAttribute('data-video-name'),
-                    height: slide.getAttribute('data-height'),
-                    width: slide.getAttribute('data-width')
-                });
+            function variant(step, size) {
+                var name = step.getAttribute('data-video-name') || step.getAttribute('data-image-name');
+                return ROOT + step.getAttribute('data-folder') + '/' + (size ? size + '/' : '') + name + '.jpeg';
+            }
+
+            photos.forEach(function (step) {
+                var media = document.createElement('div');
+                media.className = 'media';
+                var img = document.createElement('img');
+                img.className = 'img';
+                img.alt = '';
+                img.decoding = 'async';
+                img.setAttribute('height', step.getAttribute('data-height'));
+                img.setAttribute('width', step.getAttribute('data-width'));
+                img.setAttribute('data-size', 'sm');
+                img.src = variant(step, 'sm');
+                // Hide the frame until its photo has loaded, so no empty frames show
+                step.classList.add('media-pending');
+                img.addEventListener('load', function () { step.classList.remove('media-pending'); }, { once: true });
+                media.appendChild(img);
+                step.appendChild(media);
             });
 
-            function videoImage({ id, folderName, imageName, videoName, height, width }) {
-                const div = document.getElementById(id);
-                const image = document.createElement('img');
-                const video = document.createElement('video');
-                // Holds the photo and, on top of it, its clip, in one box of the photo's size
-                const media = document.createElement('div');
-                media.className = 'media';
-
-                if (imageName || videoName) {
-                    image.setAttribute("src", `christian/photos/${folderName}/${videoName ? videoName : imageName}.jpeg`);
-                    image.setAttribute("class", "img");
-                    image.setAttribute("height", height);
-                    if (width) image.setAttribute("width", width);
-                    image.setAttribute("loading", "lazy");
-                    // Hide the frame until its photo has loaded, so no empty frames show
-                    div.classList.add("media-pending");
-                    image.addEventListener("load", () => div.classList.remove("media-pending"), { once: true });
-                    media.appendChild(image);
-                    div.appendChild(media);
-                }
-
-                if (videoName != null) {
-                    video.setAttribute("playsinline", "");
-                    video.playsinline = true;
-                    video.setAttribute("muted", "");
-                    video.muted = true;
-                    // video.setAttribute("autoplay", ""); // Add autoplay attribute
-                    video.setAttribute("src", `christian/photos/${folderName}/${videoName}.MP4`);
-                    // Show the still photo until the clip has a frame to show
-                    video.setAttribute("poster", `christian/photos/${folderName}/${videoName}.jpeg`);
-                    video.setAttribute("preload", "metadata");
-                    video.setAttribute("class", "video hidden");
-                    video.setAttribute("loading", "lazy");
-                    video.addEventListener('ended', function (e) {
-                        video.classList.add('hidden');
-                    }, false);
-                    media.appendChild(video);
-                }
+            // The scale impress fits the 1920x1080 world into the window with
+            function windowScale() { return Math.min(window.innerWidth / 1920, window.innerHeight / 1080, 3); }
+            function longEdge(step) { return Math.max(+step.getAttribute('data-width'), +step.getAttribute('data-height')); }
+            function pick(px) { return px <= 400 ? 'sm' : (px <= 1280 || MOBILE) ? 'md' : ''; }
+            function show(step, size) {
+                var img = step.querySelector('img');
+                if (img.getAttribute('data-size') === size) return;
+                img.setAttribute('data-size', size);
+                img.src = variant(step, size);
             }
+
+            function update(active) {
+                var section = active.getAttribute('data-section');
+                var overview = section && document.querySelector('.overview-step[data-section="' + section + '"]');
+                var sectionScale = overview ? +overview.getAttribute('data-scale') : Infinity;
+                var at = photos.indexOf(active);
+                photos.forEach(function (step, i) {
+                    var px = 0;
+                    if (at >= 0 && Math.abs(i - at) <= 1) {
+                        px = longEdge(step) * windowScale() * DPR;               // this slide and the next/previous
+                    } else if (section && step.getAttribute('data-section') === section) {
+                        px = longEdge(step) * windowScale() / sectionScale * DPR; // its section's overview
+                    }
+                    show(step, pick(px));
+                });
+            }
+
+            var video = null;
+            function stopClip() {
+                if (!video) return;
+                video.pause();
+                video.removeAttribute('src');
+                video.load();   // releases the decoder and its buffers
+                video.remove();
+                video = null;
+            }
+            function playClip(step) {
+                stopClip();
+                var v = document.createElement('video');
+                v.className = 'video';
+                v.muted = true;
+                v.setAttribute('muted', '');
+                v.setAttribute('playsinline', '');
+                v.preload = 'auto';
+                v.src = ROOT + step.getAttribute('data-folder') + '/' + step.getAttribute('data-video-name') + '.MP4';
+                v.addEventListener('ended', function () { if (video === v) stopClip(); });
+                step.querySelector('.media').appendChild(v);
+                video = v;
+                v.play().catch(function (error) {
+                    console.log('Autoplay prevented: ' + error);
+                    function retry() { if (video === v) v.play(); }
+                    document.addEventListener('click', retry, { once: true });
+                    document.addEventListener('keydown', retry, { once: true });
+                });
+            }
+
+            window.addEventListener('impress:stepenter', function (e) {
+                update(e.target);
+                if (e.target.hasAttribute('data-video-name')) playClip(e.target);
+            });
+            window.addEventListener('impress:stepleave', function (e) {
+                if (video && e.target.contains(video)) stopClip();
+            });
+            window.addEventListener('resize', function () {
+                var active = document.querySelector('#impress .step.active');
+                if (active) update(active);
+            });
         })();
     </script>
 
@@ -407,15 +418,6 @@
         });
     </script>
 
-    <script>
-        // Lazy loading never fires for slides placed far away in 3D, which left empty
-        // frames in the overviews. Once the page has loaded, fetch every photo in slide order.
-        window.addEventListener('load', function () {
-            document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
-                img.loading = 'eager';
-            });
-        });
-    </script>
 
     <!--
 

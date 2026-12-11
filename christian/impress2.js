@@ -96,7 +96,13 @@
     };
 
     // `translate` builds a translate transform string for given data.
+    // This slideshow is flat (no z, no rotation): emit 2D transforms when possible so
+    // that browsers don't give every slide its own composited 3D layer. Hundreds of
+    // such layers used up the memory of mobile WebKit (e.g. DuckDuckGo on iPhone).
     var translate = function( t ) {
+        if ( !t.z ) {
+            return " translate(" + t.x + "px," + t.y + "px) ";
+        }
         return " translate3d(" + t.x + "px," + t.y + "px," + t.z + "px) ";
     };
 
@@ -112,6 +118,9 @@
         }
 
         for ( var i = 0; i < axes.length; i++ ) {
+            if ( !Number( r[ axes[ i ] ] ) ) {
+                continue; // a zero rotation is a no-op; leaving it out keeps the transform 2D
+            }
             css += " rotate" + axes[ i ].toUpperCase() + "(" + r[ axes[ i ] ] + "deg)";
         }
         return css;
@@ -312,7 +321,7 @@
                            translate( step.translate ) +
                            rotate( step.rotate ) +
                            scale( step.scale ),
-                transformStyle: "preserve-3d"
+                transformStyle: "flat" // was preserve-3d; see `translate` above
             } );
         };
 
@@ -375,7 +384,7 @@
                 position: "absolute",
                 transformOrigin: "top left",
                 transition: "all 0s ease-in-out",
-                transformStyle: "preserve-3d"
+                transformStyle: "flat" // was preserve-3d; see `translate` above
             };
 
             css( root, rootStyles );
