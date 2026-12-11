@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-11b" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11c" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -182,8 +182,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-11b"></script>
-    <script src="christian/layout.js?v=2026-12-11b"></script>
+    <script src="christian/slides.js?v=2026-12-11c"></script>
+    <script src="christian/layout.js?v=2026-12-11c"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -246,7 +246,7 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-11b"></script>
+    <script src="christian/impress2.js?v=2026-12-11c"></script>
     <script>
         var api = impress();
         api.init();
@@ -313,6 +313,9 @@
                 else img.removeAttribute('src');   // frees the decoded photo
             }
 
+            var sectionSize = {};
+            photos.forEach(function (step) { var f = step.getAttribute('data-section'); sectionSize[f] = (sectionSize[f] || 0) + 1; });
+
             function update(active) {
                 var section = active.getAttribute('data-section');
                 var k = order.indexOf(section);
@@ -324,10 +327,16 @@
                     if (!section) {
                         size = 'xs';                                          // intro / closing: everything, small
                     } else if (own === section) {
-                        var px = (at >= 0 && Math.abs(i - at) <= 1)
-                            ? longEdge(step) * windowScale() * DPR              // this slide and the next/previous
-                            : longEdge(step) * windowScale() / sectionScale * DPR;
-                        size = pick(px);
+                        if (at >= 0 && Math.abs(i - at) <= 1) {
+                            size = pick(longEdge(step) * windowScale() * DPR);  // this slide and the next/previous
+                        } else if (at >= 0) {
+                            size = 'xs';                                      // rest of the section, while zoomed in
+                        } else {
+                            // The section's overview. Big sections get thumbnails only, so a
+                            // section's memory stays bounded however many photos it has.
+                            size = pick(longEdge(step) * windowScale() / sectionScale * DPR);
+                            if (sectionSize[section] > 12) size = (MOBILE || size === 'xs') ? 'xs' : 'sm';
+                        }
                     } else if (Math.abs(order.indexOf(own) - k) === 1) {
                         size = 'xs';                                          // neighbouring sections
                     } else {
@@ -365,7 +374,7 @@
                 clipStep = step;
                 step.querySelector('.media').appendChild(video);
                 // phones get a 640px copy of the clip: about the size it is shown at, and far less memory
-                video.src = ROOT + step.getAttribute('data-folder') + '/' + (MOBILE ? 'md/' : '') + step.getAttribute('data-video-name') + '.MP4';
+                video.src = ROOT + step.getAttribute('data-folder') + '/' + (MOBILE ? 'md/' : '') + step.getAttribute('data-video-name') + '.MP4?v=2';   // v=2: SDR, H.264 Main re-encode
                 video.load();
                 var p = video.play();
                 if (p && p.catch) p.catch(function (error) {
