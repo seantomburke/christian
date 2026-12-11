@@ -10,8 +10,7 @@ window.SLIDES = {
     sections: [
         {
             folder: "2023-07-new-york",
-            title: "July 2023",
-            subtitle: "New York City",
+            title: "GoLinking July 2023",
             items: [
                 { name: "image2", w: 2000, h: 1500, video: true },
                 { name: "image14", w: 1500, h: 2000, video: true },
@@ -72,8 +71,7 @@ window.SLIDES = {
         },
         {
             folder: "2025-07-new-york",
-            title: "July 2025",
-            subtitle: "New York City",
+            title: "GoLinking July 2025",
             items: [
                 { name: "image1", w: 1500, h: 2000, video: true },
                 { name: "image2", w: 1500, h: 2000, video: true },
@@ -92,8 +90,7 @@ window.SLIDES = {
         },
         {
             folder: "2025-12-los-angeles",
-            title: "December 2025",
-            subtitle: "Los Angeles",
+            title: "GoLinking December 2025",
             items: [
                 { name: "image1", w: 2000, h: 1500, video: true },
             ],
@@ -101,7 +98,7 @@ window.SLIDES = {
         {
             folder: "2026-01-coachella-valley",
             title: "January 2026",
-            subtitle: "Coachella Valley",
+            subtitle: "Palm Springs Holiday Party",
             items: [
                 { name: "image1", w: 2000, h: 1500, video: true },
                 { name: "image2", w: 1126, h: 2000, video: true },
