@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-11f" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11g" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -50,6 +50,16 @@
         .step.other-section {
             opacity: 0 !important;
             pointer-events: none;
+        }
+
+        /* Phones: a slide's opacity change is instant (fading every slide of two sections
+           at once made WebKit give each one its own layer at the zoomed-in scale), and other
+           sections are not drawn at all */
+        html.phone .impress-enabled .step {
+            transition: none !important;
+        }
+        html.phone .step.other-section {
+            visibility: hidden;
         }
 
         .loading-overlay {
@@ -182,8 +192,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-11f"></script>
-    <script src="christian/layout.js?v=2026-12-11f"></script>
+    <script src="christian/slides.js?v=2026-12-11g"></script>
+    <script src="christian/layout.js?v=2026-12-11g"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -246,8 +256,30 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-11f"></script>
+    <script src="christian/impress2.js?v=2026-12-11g"></script>
     <script>
+        var PHONE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
+            (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820);
+        if (PHONE) document.documentElement.classList.add('phone');
+
+        // Show only the section of `step` (every section on the intro and closing slides).
+        function showSection(step) {
+            var section = step.getAttribute('data-section');
+            document.querySelectorAll('#impress .step:not(#closing)').forEach(function (s) {
+                s.classList.toggle('other-section', section != null && s.getAttribute('data-section') !== section);
+            });
+        }
+
+        // Phones: going to another section cuts straight there instead of zooming the
+        // whole canvas out and back in, and the sections switch before the move starts,
+        // so the phone never draws two sections at once. Moves within a section are short.
+        if (PHONE) impress.addPreStepLeavePlugin(function (event) {
+            var next = event.detail.next;
+            var same = next.getAttribute('data-section') === event.target.getAttribute('data-section');
+            event.detail.transitionDuration = same && next.getAttribute('data-section') != null ? 400 : 0;
+            showSection(next);
+        }, 20);   // after the goto plugin (weight 10), which may change the target
+
         var api = impress();
         api.init();
 
@@ -255,13 +287,7 @@
             api.goto("start");
         }
 
-        window.addEventListener("impress:stepenter", function (e) {
-            const section = e.target.getAttribute('data-section');
-            document.querySelectorAll('#impress .step:not(#closing)').forEach(function (s) {
-                s.classList.toggle('other-section', section != null && s.getAttribute('data-section') !== section);
-            });
-
-        });
+        window.addEventListener("impress:stepenter", function (e) { showSection(e.target); });
     </script>
     <script>
         // Photos and clips, loaded so that a phone never holds more than it needs:
