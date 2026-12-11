@@ -154,6 +154,7 @@
             step.setAttribute('data-section', b.sec.folder);
             step.setAttribute('data-folder', b.sec.folder);
             step.setAttribute(f.item.video ? 'data-video-name' : 'data-image-name', f.item.name);
+            if (f.item.loop) step.setAttribute('data-loop', '');
             step.setAttribute('data-height', PHOTO_H);
             step.setAttribute('data-width', f.photoW);
             setPos(step, gridLeft + f.cx, gridTop + f.cy, 1);

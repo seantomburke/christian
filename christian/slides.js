@@ -4,6 +4,7 @@
 // christian/photos/ (plus imageN.MP4 for a Live Photo clip or video, with
 // video: true), then add a line here with the JPEG's pixel size, e.g. from
 //   sips -g pixelWidth -g pixelHeight christian/photos/<folder>/imageN.jpeg
+// loop: true makes a clip loop for as long as its slide is shown.
 // Items show in the order listed. To add a section, add another { folder, title, ... }.
 window.SLIDES = {
     photoRoot: 'christian/photos',
@@ -152,7 +153,6 @@ window.SLIDES = {
                 { name: "image5", w: 1500, h: 2000, video: true },
                 { name: "image8", w: 2000, h: 1500, video: true },
                 { name: "image9", w: 1500, h: 2000, video: true },
-                { name: "image10", w: 1500, h: 2000, video: true },
                 { name: "image11", w: 2000, h: 1500, video: true },
                 { name: "image13", w: 1126, h: 2000, video: true },
                 { name: "image102", w: 2000, h: 1500 },
@@ -236,6 +236,15 @@ window.SLIDES = {
             title: "Other random photos",
             items: [
                 { name: "image35", w: 769, h: 1024 },
+            ],
+        },
+        {
+            // The same Live Photo twice, looping: the closing message's "had to post it twice"
+            folder: "encore",
+            title: "Pic so good had to post it twice",
+            items: [
+                { name: "image1", w: 1500, h: 2000, video: true, loop: true },
+                { name: "image1", w: 1500, h: 2000, video: true, loop: true },
             ],
         },
     ],

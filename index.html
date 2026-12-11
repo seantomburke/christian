@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-11j" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11k" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -192,8 +192,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-11j"></script>
-    <script src="christian/layout.js?v=2026-12-11j"></script>
+    <script src="christian/slides.js?v=2026-12-11k"></script>
+    <script src="christian/layout.js?v=2026-12-11k"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -256,7 +256,7 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-11j"></script>
+    <script src="christian/impress2.js?v=2026-12-11k"></script>
     <script>
         var PHONE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
             (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820);
@@ -401,6 +401,7 @@
                 step.querySelector('.media').appendChild(video);
                 // phones get a 640px copy of the clip: about the size it is shown at, and far less memory
                 video.src = ROOT + step.getAttribute('data-folder') + '/' + (MOBILE ? 'md/' : '') + step.getAttribute('data-video-name') + '.MP4?v=2';   // v=2: SDR, H.264 Main re-encode
+                video.loop = step.hasAttribute('data-loop');   // looping clips play for as long as the slide is shown
                 video.load();
                 var p = video.play();
                 if (p && p.catch) p.catch(function (error) {
@@ -434,10 +435,14 @@
                 }
                 entered = step;
                 update(step);
+                // A section of looping clips loops its first clip on its title slide too
+                var section = step.classList.contains('overview-step') && step.getAttribute('data-section');
+                var loopStep = section && document.querySelector('.photo-step[data-loop][data-section="' + section + '"]');
+                if (loopStep) playClip(loopStep);
             });
-            window.addEventListener('impress:stepleave', function (e) {
+            window.addEventListener('impress:stepleave', function () {
                 entered = null;
-                if (clipStep === e.target) stopClip();
+                if (clipStep) stopClip();
             });
             window.addEventListener('resize', function () {
                 var active = document.querySelector('#impress .step.active');
