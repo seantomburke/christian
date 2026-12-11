@@ -36,7 +36,7 @@
         href="https://fonts.googleapis.com/css?family=Open+Sans:regular,semibold,italic,italicsemibold|PT+Sans:400,700,400italic,700italic|PT+Serif:400,700,400italic,700italic"
         rel="stylesheet" />
 
-    <link href="christian/christian.css?v=2026-12-11m" rel="stylesheet" />
+    <link href="christian/christian.css?v=2026-12-11p" rel="stylesheet" />
 
     <style>
         /* iOS Safari enlarges text on narrow screens, which would overflow the title boxes */
@@ -118,17 +118,41 @@
             opacity: 0;
         }
 
+        /* A photo that fades from colour to black and white once its slide is reached
+           (impress adds "present" on arrival); it snaps back to colour on leaving, so it replays */
+        .photo-step.bw-fade img {
+            filter: grayscale(0);
+        }
+        .photo-step.bw-fade.present img {
+            filter: grayscale(1);
+            transition: filter 2.5s ease-in-out 0.3s;
+        }
+
+        /* Desktop: the thank-you slide sits above the sections and would show at the
+           edge of the view on ordinary slides; it appears only once it is reached */
+        html:not(.phone) #closing:not(.active) {
+            opacity: 0;
+        }
+
         /* The closing slide's photo, twice: the left frame loops its clip */
+        #closing .closing-row {
+            display: flex;
+            align-items: center;
+            gap: 56px;
+            width: 100%;
+        }
+        #closing .closing-text {
+            flex: 1;
+        }
         #closing .twice {
             display: flex;
             justify-content: center;
-            gap: 48px;
-            margin-top: 28px;
+            gap: 28px;
         }
         #closing .twice .media {
             position: relative;
-            width: 300px;
-            height: 400px;
+            width: 255px;
+            height: 340px;
             border: 8px solid rgba(255, 255, 255, 0.85);
         }
         #closing .twice img,
@@ -142,7 +166,7 @@
             display: block;
         }
         #closing .twice-caption {
-            margin-top: 14px;
+            margin: 10px 0 0;
             font-style: italic;
         }
 
@@ -213,13 +237,19 @@
         <!-- The closing slide loops the car-mirror Live Photo (IMG_2823) in its left frame;
              the right frame is the same photo, still -->
         <div id="closing" class="step" data-folder="encore" data-video-name="image1" data-loop>
+            <div class="closing-row">
+            <div class="closing-text">
             <h1>Thank you, Christian!</h1>
-            <p>You brought joy to the entire engineering team, I'm so happy to be apart of your journey from east coast to west coast, and enjoyed our late night karaoke sessions over the years. Pics so good we had to post it twice! We will miss you. ❤️</p>
+            <p>You brought joy to the entire engineering team, I'm so happy to be apart of your journey from east coast to west coast, and enjoyed our late night karaoke sessions over the years. We will miss you. ❤️</p>
+            </div>
+            <div class="closing-pics">
             <div class="twice">
                 <div class="media"><img src="christian/photos/encore/sm/image1.jpeg" width="300" height="400" alt="" /></div>
                 <div class="media"><img src="christian/photos/encore/sm/image1.jpeg" width="300" height="400" alt="" /></div>
             </div>
             <p class="twice-caption">Pic so good had to post it twice</p>
+            </div>
+            </div>
         </div>
 
 
@@ -227,8 +257,8 @@
     </div>
     
     <!-- Slides come from slides.js; layout.js builds and positions them -->
-    <script src="christian/slides.js?v=2026-12-11m"></script>
-    <script src="christian/layout.js?v=2026-12-11m"></script>
+    <script src="christian/slides.js?v=2026-12-11p"></script>
+    <script src="christian/layout.js?v=2026-12-11p"></script>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
@@ -291,7 +321,7 @@
         }
     </script>
 
-    <script src="christian/impress2.js?v=2026-12-11m"></script>
+    <script src="christian/impress2.js?v=2026-12-11p"></script>
     <script>
         var PHONE = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
             (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820);
@@ -489,8 +519,9 @@
             const loadingBarContainer = document.getElementById('loading-bar-container');
             const loadingOverlay = document.querySelector('.loading-overlay');
             
-            // Only count non-lazy-loaded media elements
-            const mediaElements = Array.from(document.querySelectorAll('img, video')).filter(element => {
+            // Only count non-lazy-loaded images (the one clip <video> fires no 'load' event,
+            // and may already be playing on the slide the page opens at)
+            const mediaElements = Array.from(document.querySelectorAll('img')).filter(element => {
                 return !element.hasAttribute('loading') || element.getAttribute('loading') !== 'lazy';
             });
             

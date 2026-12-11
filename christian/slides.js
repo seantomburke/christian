@@ -4,7 +4,8 @@
 // christian/photos/ (plus imageN.MP4 for a Live Photo clip or video, with
 // video: true), then add a line here with the JPEG's pixel size, e.g. from
 //   sips -g pixelWidth -g pixelHeight christian/photos/<folder>/imageN.jpeg
-// loop: true makes a clip loop for as long as its slide is shown.
+// loop: true makes a clip loop for as long as its slide is shown; bw: true fades the photo
+// to black and white once its slide is reached. A section without a title gets no title slide.
 // Items show in the order listed. To add a section, add another { folder, title, ... }.
 window.SLIDES = {
     photoRoot: 'christian/photos',
@@ -119,9 +120,7 @@ window.SLIDES = {
                 { name: "image203", w: 1333, h: 2000 },
                 { name: "image204", w: 1333, h: 2000 },
                 { name: "image205", w: 1333, h: 2000 },
-                { name: "image206", w: 1333, h: 2000 },
                 { name: "image207", w: 2000, h: 1333 },
-                { name: "image208", w: 1333, h: 2000 },
                 { name: "image209", w: 1333, h: 2000 },
                 { name: "image210", w: 1333, h: 2000 },
                 { name: "image211", w: 1333, h: 2000 },
@@ -232,10 +231,10 @@ window.SLIDES = {
             ],
         },
         {
+            // No title: a single slide whose photo fades to black and white (bw: true)
             folder: "miscellaneous",
-            title: "Other random photos",
             items: [
-                { name: "image35", w: 769, h: 1024 },
+                { name: "image35", w: 769, h: 1024, bw: true },
             ],
         },
     ],

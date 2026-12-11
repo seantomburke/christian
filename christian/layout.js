@@ -18,7 +18,8 @@
     var VIEW_W = 1920, VIEW_H = 1080;  // what impress shows of one scale unit (its default size)
     var MARGIN = 1.08;         // breathing room around a block in its overview
     var PILL = { w: 640, h: 160 };            // section title box (CSS px)
-    var CLOSING_PILL = { w: 1100, h: 900 };    // closing message box (CSS px)
+    var CLOSING_PILL = { w: 1700, h: 480 };    // closing message box (CSS px)
+    var CLOSING_SPACE = 150;   // extra room under the closing box, keeping it further from the sections
     var INTRO = { w: 800, h: 640, scale: 10 };
 
     var data = window.SLIDES;
@@ -112,7 +113,7 @@
             f.item = item;
             return f;
         });
-        var best = bestPack(frames, GAP, PILL);
+        var best = bestPack(frames, GAP, sec.title ? PILL : { w: 0, h: 0 });
         var b = best.block;
         b.sec = sec; b.k = k + 1; b.frames = frames; b.grid = best.packed;
         // Footprint: the area its overview shows on screens from 16:9 to 4:3, so that neighbouring
@@ -126,7 +127,7 @@
     var introBox = { w: INTRO.w * INTRO.scale, h: INTRO.h * INTRO.scale };
     introBox.fw = introBox.w; introBox.fh = introBox.h;
     var feet = [introBox].concat(blocks).map(function (b) { return { w: b.fw, h: b.fh, of: b }; });
-    var canvasBest = bestPack(feet, BLOCK_GAP, CLOSING_PILL);
+    var canvasBest = bestPack(feet, BLOCK_GAP, { w: CLOSING_PILL.w, h: CLOSING_PILL.h + CLOSING_SPACE });
     var canvas = canvasBest.packed, closingBlock = canvasBest.block;
     feet.forEach(function (f) { f.of.cx = f.cx; f.of.cy = f.cy; });
     var top = closingBlock.pillH + TITLE_GAP;   // the canvas sits under the closing message
@@ -139,12 +140,14 @@
 
     blocks.forEach(function (b) {
         var left = b.cx - b.w / 2, blockTop = top + b.cy - b.h / 2;
-        var title = document.createElement('div');
-        title.id = 'step' + b.k;
-        overviewStep(title, b, PILL, '<h1>' + b.sec.title + '</h1>' + (b.sec.subtitle ? '<p>' + b.sec.subtitle + '</p>' : ''));
-        title.setAttribute('data-section', b.sec.folder);
-        setPos(title, b.cx, top + b.cy, b.scale);
-        root.insertBefore(title, closing);
+        if (b.sec.title) {
+            var title = document.createElement('div');
+            title.id = 'step' + b.k;
+            overviewStep(title, b, PILL, '<h1>' + b.sec.title + '</h1>' + (b.sec.subtitle ? '<p>' + b.sec.subtitle + '</p>' : ''));
+            title.setAttribute('data-section', b.sec.folder);
+            setPos(title, b.cx, top + b.cy, b.scale);
+            root.insertBefore(title, closing);
+        }
 
         var gridLeft = left + (b.w - b.grid.w) / 2, gridTop = blockTop + b.pillH + TITLE_GAP;
         b.frames.forEach(function (f, i) {
@@ -155,6 +158,7 @@
             step.setAttribute('data-folder', b.sec.folder);
             step.setAttribute(f.item.video ? 'data-video-name' : 'data-image-name', f.item.name);
             if (f.item.loop) step.setAttribute('data-loop', '');
+            if (f.item.bw) step.classList.add('bw-fade');
             step.setAttribute('data-height', PHOTO_H);
             step.setAttribute('data-width', f.photoW);
             setPos(step, gridLeft + f.cx, gridTop + f.cy, 1);
