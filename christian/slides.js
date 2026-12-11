@@ -206,7 +206,6 @@ window.SLIDES = {
             title: "Other random photos",
             items: [
                 { name: "image1", w: 1080, h: 1920, video: true },
-                { name: "image2", w: 1080, h: 1920, video: true },
                 { name: "image3", w: 2000, h: 1500 },
                 { name: "image4", w: 2000, h: 1500 },
                 { name: "image6", w: 1440, h: 1080 },
