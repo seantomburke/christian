@@ -66,6 +66,42 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Photo frames: the photo fills the frame exactly (no inline gap below it) */
+        .photo-step img,
+        .photo-step video {
+            display: block;
+        }
+
+        .photo-step img.hidden {
+            display: none;
+        }
+
+        /* Section and closing overviews: a transparent step covering the whole
+           section, with the title in a box at its top (see layout.js) */
+        .step.overview-step {
+            background-color: transparent;
+            padding: 0;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-title {
+            box-sizing: border-box;
+            flex: none;
+            padding: 24px 32px;
+            background-color: rgba(0, 0, 0, 0.5);
+            font-size: 34px;
+            line-height: 1.45;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #intro {
+            box-sizing: border-box;
+        }
+
         /* A photo frame stays invisible until its photo has loaded */
         .step.media-pending {
             background-color: transparent;
@@ -91,8 +127,7 @@
 
     <div id="impress" data-transition-duration="1000">
 
-        <div id="step0" class="step" data-x="-9000" data-y="0" data-z="6000" data-height="1000" data-rotate-y="0"
-            data-scale="10" data-rotate-z="0">
+        <div id="intro" class="step">
             <p>Christian! It's been an amazing 3+ years, so let's take a trip down memory lane.</p>
             <br />
             <small>Use the arrow keys to navigate →</small>
@@ -102,484 +137,7 @@
         </div>
 
 
-        <!-- 2023-07-new-york -->
-        <div id="step1" class="step" data-x="1700" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>July 2023</h1>
-                                                <p>New York City</p>
-        </div>
-
-        <div id="step1.1" class="step" data-x="812" data-y="-62" data-z="4" data-scale="1" data-folder="2023-07-new-york"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step1.2" class="step" data-x="2596" data-y="-88" data-z="-326" data-scale="1" data-folder="2023-07-new-york"
-            data-video-name="image14" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2023-10-denver -->
-        <div id="step2" class="step" data-x="10800" data-y="0" data-z="2259" data-scale="3" data-rotate-y="0">
-            <h1>October 2023</h1>
-                                                <p>Denver</p>
-        </div>
-
-        <div id="step2.1" class="step" data-x="8340" data-y="-638" data-z="-304" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.2" class="step" data-x="9923" data-y="-626" data-z="-341" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.3" class="step" data-x="11762" data-y="-646" data-z="-181" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.4" class="step" data-x="13239" data-y="-753" data-z="44" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.5" class="step" data-x="9087" data-y="592" data-z="-154" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image5" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.6" class="step" data-x="10703" data-y="716" data-z="34" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step2.7" class="step" data-x="12395" data-y="719" data-z="-274" data-scale="1" data-folder="2023-10-denver"
-            data-video-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2024-01-las-vegas -->
-        <div id="step3" class="step" data-x="20750" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>January 2024</h1>
-                                                <p>Las Vegas</p>
-        </div>
-
-        <div id="step3.1" class="step" data-x="18987" data-y="-614" data-z="242" data-scale="1" data-folder="2024-01-las-vegas"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step3.2" class="step" data-x="20779" data-y="-760" data-z="190" data-scale="1" data-folder="2024-01-las-vegas"
-            data-video-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step3.3" class="step" data-x="22479" data-y="-674" data-z="-350" data-scale="1" data-folder="2024-01-las-vegas"
-            data-video-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step3.4" class="step" data-x="18986" data-y="586" data-z="170" data-scale="1" data-folder="2024-01-las-vegas"
-            data-video-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step3.5" class="step" data-x="20849" data-y="609" data-z="-104" data-scale="1" data-folder="2024-01-las-vegas"
-            data-video-name="image7" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step3.6" class="step" data-x="22437" data-y="611" data-z="153" data-scale="1" data-folder="2024-01-las-vegas"
-            data-image-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2025-01-las-vegas -->
-        <div id="step4" class="step" data-x="30700" data-y="0" data-z="2259" data-scale="3" data-rotate-y="0">
-            <h1>January 2025</h1>
-                                                <p>Las Vegas</p>
-        </div>
-
-        <div id="step4.1" class="step" data-x="28060" data-y="-629" data-z="-85" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.2" class="step" data-x="29873" data-y="-601" data-z="-215" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.3" class="step" data-x="31456" data-y="-627" data-z="184" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image5" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.4" class="step" data-x="33293" data-y="-727" data-z="-19" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.5" class="step" data-x="28904" data-y="715" data-z="329" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image7" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.6" class="step" data-x="30596" data-y="719" data-z="-339" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step4.7" class="step" data-x="32438" data-y="627" data-z="108" data-scale="1" data-folder="2025-01-las-vegas"
-            data-video-name="image9" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2025-03-epic-web -->
-        <div id="step5" class="step" data-x="41500" data-y="0" data-z="2388" data-scale="3" data-rotate-y="0">
-            <h1>March 2025</h1>
-                                                <p>Epic Web Conference, Salt Lake City</p>
-        </div>
-
-        <div id="step5.1" class="step" data-x="39004" data-y="-1314" data-z="37" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.2" class="step" data-x="40728" data-y="-1370" data-z="76" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.3" class="step" data-x="42379" data-y="-1334" data-z="-30" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image9" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.4" class="step" data-x="44006" data-y="-1387" data-z="-216" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image11" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.5" class="step" data-x="39008" data-y="99" data-z="-151" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image13" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.6" class="step" data-x="40550" data-y="47" data-z="-93" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image18" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.7" class="step" data-x="42364" data-y="26" data-z="-49" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image23" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.8" class="step" data-x="44116" data-y="14" data-z="-106" data-scale="1" data-folder="2025-03-epic-web"
-            data-image-name="image24" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.9" class="step" data-x="40685" data-y="1268" data-z="-280" data-scale="1" data-folder="2025-03-epic-web"
-            data-image-name="image26" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step5.10" class="step" data-x="42361" data-y="1357" data-z="-232" data-scale="1" data-folder="2025-03-epic-web"
-            data-video-name="image34" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2025-07-new-york -->
-        <div id="step6" class="step" data-x="51450" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>July 2025</h1>
-                                                <p>New York City</p>
-        </div>
-
-        <div id="step6.1" class="step" data-x="49823" data-y="-688" data-z="-245" data-scale="1" data-folder="2025-07-new-york"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step6.2" class="step" data-x="51568" data-y="-650" data-z="31" data-scale="1" data-folder="2025-07-new-york"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step6.3" class="step" data-x="53040" data-y="-604" data-z="-321" data-scale="1" data-folder="2025-07-new-york"
-            data-video-name="image9" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step6.4" class="step" data-x="51525" data-y="717" data-z="186" data-scale="1" data-folder="2025-07-new-york"
-            data-video-name="image12" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2025-09-cabo -->
-        <div id="step7" class="step" data-x="60550" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>September 2025</h1>
-                                                <p>Cabo San Lucas</p>
-        </div>
-
-        <div id="step7.1" class="step" data-x="58932" data-y="-695" data-z="-52" data-scale="1" data-folder="2025-09-cabo"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step7.2" class="step" data-x="60607" data-y="-686" data-z="208" data-scale="1" data-folder="2025-09-cabo"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step7.3" class="step" data-x="62257" data-y="-627" data-z="67" data-scale="1" data-folder="2025-09-cabo"
-            data-video-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step7.4" class="step" data-x="59597" data-y="598" data-z="-124" data-scale="1" data-folder="2025-09-cabo"
-            data-video-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step7.5" class="step" data-x="61401" data-y="753" data-z="280" data-scale="1" data-folder="2025-09-cabo"
-            data-image-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2025-12-los-angeles -->
-        <div id="step8" class="step" data-x="68800" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>December 2025</h1>
-                                                <p>Los Angeles</p>
-        </div>
-
-        <div id="step8.1" class="step" data-x="67846" data-y="-85" data-z="348" data-scale="1" data-folder="2025-12-los-angeles"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step8.2" class="step" data-x="69709" data-y="-21" data-z="262" data-scale="1" data-folder="2025-12-los-angeles"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2026-01-coachella-valley -->
-        <div id="step9" class="step" data-x="77050" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>January 2026</h1>
-                                                <p>Coachella Valley</p>
-        </div>
-
-        <div id="step9.1" class="step" data-x="75377" data-y="-601" data-z="56" data-scale="1" data-folder="2026-01-coachella-valley"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step9.2" class="step" data-x="77002" data-y="-592" data-z="-5" data-scale="1" data-folder="2026-01-coachella-valley"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step9.3" class="step" data-x="78857" data-y="-604" data-z="-45" data-scale="1" data-folder="2026-01-coachella-valley"
-            data-image-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step9.4" class="step" data-x="76935" data-y="693" data-z="-37" data-scale="1" data-folder="2026-01-coachella-valley"
-            data-image-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2026-02-san-jose -->
-        <div id="step10" class="step" data-x="86150" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>February 2026</h1>
-                                                <p>San Jose</p>
-        </div>
-
-        <div id="step10.1" class="step" data-x="84373" data-y="-619" data-z="-281" data-scale="1" data-folder="2026-02-san-jose"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step10.2" class="step" data-x="86156" data-y="-760" data-z="-177" data-scale="1" data-folder="2026-02-san-jose"
-            data-video-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step10.3" class="step" data-x="87926" data-y="-702" data-z="-268" data-scale="1" data-folder="2026-02-san-jose"
-            data-video-name="image5" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step10.4" class="step" data-x="86219" data-y="638" data-z="7" data-scale="1" data-folder="2026-02-san-jose"
-            data-video-name="image7" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2026-06-san-jose -->
-        <div id="step11" class="step" data-x="96950" data-y="0" data-z="3289" data-scale="3" data-rotate-y="0">
-            <h1>June 2026</h1>
-                                                <p>San Jose</p>
-        </div>
-
-        <div id="step11.1" class="step" data-x="93530" data-y="-1323" data-z="-318" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.2" class="step" data-x="95172" data-y="-1336" data-z="11" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.3" class="step" data-x="96970" data-y="-1379" data-z="-260" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.4" class="step" data-x="98739" data-y="-1340" data-z="163" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.5" class="step" data-x="100301" data-y="-1270" data-z="25" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image5" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.6" class="step" data-x="93521" data-y="74" data-z="-11" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.7" class="step" data-x="95189" data-y="-62" data-z="-316" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image7" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.8" class="step" data-x="96875" data-y="-62" data-z="-163" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.9" class="step" data-x="98698" data-y="-41" data-z="-388" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image9" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.10" class="step" data-x="100354" data-y="50" data-z="-214" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image10" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.11" class="step" data-x="95197" data-y="1322" data-z="-396" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image11" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.12" class="step" data-x="96867" data-y="1357" data-z="147" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image12" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step11.13" class="step" data-x="98624" data-y="1406" data-z="179" data-scale="1" data-folder="2026-06-san-jose"
-            data-video-name="image13" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- 2026-09-cancun -->
-        <div id="step12" class="step" data-x="106900" data-y="0" data-z="1500" data-scale="3" data-rotate-y="0">
-            <h1>September 2026</h1>
-                                                <p>Canc&uacute;n</p>
-        </div>
-
-        <div id="step12.1" class="step" data-x="106011" data-y="-68" data-z="307" data-scale="1" data-folder="2026-09-cancun"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step12.2" class="step" data-x="107849" data-y="31" data-z="232" data-scale="1" data-folder="2026-09-cancun"
-            data-image-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <!-- miscellaneous -->
-        <div id="step13" class="step" data-x="119400" data-y="0" data-z="6380" data-scale="3" data-rotate-y="0">
-            <h1>Other random photos</h1>
-        </div>
-
-        <div id="step13.1" class="step" data-x="113497" data-y="-2627" data-z="357" data-scale="1" data-folder="miscellaneous"
-            data-video-name="image1" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.2" class="step" data-x="115043" data-y="-2684" data-z="398" data-scale="1" data-folder="miscellaneous"
-            data-video-name="image2" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.3" class="step" data-x="116953" data-y="-2626" data-z="172" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image3" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.4" class="step" data-x="118530" data-y="-2699" data-z="8" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image4" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.5" class="step" data-x="120230" data-y="-2774" data-z="93" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image6" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.6" class="step" data-x="121992" data-y="-2698" data-z="-337" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image7" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.7" class="step" data-x="123578" data-y="-2783" data-z="-187" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image8" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.8" class="step" data-x="125342" data-y="-2759" data-z="-288" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image9" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.9" class="step" data-x="113417" data-y="-1297" data-z="-347" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image10" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.10" class="step" data-x="115056" data-y="-1450" data-z="180" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image11" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.11" class="step" data-x="116768" data-y="-1313" data-z="-297" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image12" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.12" class="step" data-x="118523" data-y="-1293" data-z="-374" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image13" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.13" class="step" data-x="120148" data-y="-1397" data-z="228" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image14" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.14" class="step" data-x="121926" data-y="-1412" data-z="249" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image15" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.15" class="step" data-x="123594" data-y="-1362" data-z="216" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image16" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.16" class="step" data-x="125323" data-y="-1329" data-z="-275" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image17" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.17" class="step" data-x="113359" data-y="24" data-z="77" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image18" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.18" class="step" data-x="115152" data-y="23" data-z="-81" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image19" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.19" class="step" data-x="116751" data-y="-64" data-z="-296" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image20" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.20" class="step" data-x="118621" data-y="-13" data-z="358" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image21" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.21" class="step" data-x="120197" data-y="22" data-z="308" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image22" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.22" class="step" data-x="121871" data-y="32" data-z="-377" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image23" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.23" class="step" data-x="123582" data-y="35" data-z="-30" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image24" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.24" class="step" data-x="125267" data-y="76" data-z="156" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image25" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.25" class="step" data-x="113564" data-y="1256" data-z="376" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image26" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.26" class="step" data-x="115165" data-y="1326" data-z="258" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image27" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.27" class="step" data-x="116951" data-y="1273" data-z="312" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image28" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.28" class="step" data-x="118646" data-y="1316" data-z="130" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image29" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.29" class="step" data-x="120223" data-y="1292" data-z="-36" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image30" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.30" class="step" data-x="122027" data-y="1307" data-z="145" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image31" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.31" class="step" data-x="123668" data-y="1449" data-z="114" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image32" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.32" class="step" data-x="125314" data-y="1412" data-z="-172" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image33" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.33" class="step" data-x="118586" data-y="2794" data-z="-201" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image34" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step13.34" class="step" data-x="120336" data-y="2661" data-z="10" data-scale="1" data-folder="miscellaneous"
-            data-image-name="image35" data-height="1000" data-rotate-x="0" data-rotate-y="0">
-        </div>
-
-        <div id="step14" class="step" data-x="55600" data-y="0" data-z="87279" data-scale="3" data-rotate-y="0">
+        <div id="closing" class="step">
             <h1>Thank you, Christian!</h1>
             <p>You were the heart of the GoLinks Engineering team and we will miss you. ❤️</p>
         </div>
@@ -588,6 +146,10 @@
 
     </div>
     
+    <!-- Slides come from slides.js; layout.js builds and positions them -->
+    <script src="christian/slides.js"></script>
+    <script src="christian/layout.js"></script>
+
     <iframe src="christian/silence.mp3" allow="autoplay" id="audio-frame" style="display: none"></iframe>
 
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
@@ -748,11 +310,12 @@
                     folderName: slide.getAttribute('data-folder'),
                     imageName: slide.getAttribute('data-image-name'),
                     videoName: slide.getAttribute('data-video-name'),
-                    height: slide.getAttribute('data-height')
+                    height: slide.getAttribute('data-height'),
+                    width: slide.getAttribute('data-width')
                 });
             });
 
-            function videoImage({ id, folderName, imageName, videoName, height }) {
+            function videoImage({ id, folderName, imageName, videoName, height, width }) {
                 const div = document.getElementById(id);
                 const image = document.createElement('img');
                 const video = document.createElement('video');
@@ -761,6 +324,7 @@
                     image.setAttribute("src", `christian/photos/${folderName}/${videoName ? videoName : imageName}.jpeg`);
                     image.setAttribute("class", videoName ? "hidden" : "img");
                     image.setAttribute("height", height);
+                    if (width) image.setAttribute("width", width);
                     image.setAttribute("loading", "lazy");
                     // Hide the frame until its photo has loaded, so no empty frames show
                     div.classList.add("media-pending");
@@ -779,6 +343,7 @@
                     video.setAttribute("poster", `christian/photos/${folderName}/${videoName}.jpeg`);
                     video.setAttribute("preload", "metadata");
                     video.setAttribute("height", height);
+                    if (width) video.setAttribute("width", width);
                     video.setAttribute("class", "video");
                     video.setAttribute("loading", "lazy");
                     video.addEventListener('ended', function (e) {
