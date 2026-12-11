@@ -155,7 +155,6 @@ window.SLIDES = {
                 { name: "image10", w: 1500, h: 2000, video: true },
                 { name: "image11", w: 2000, h: 1500, video: true },
                 { name: "image13", w: 1126, h: 2000, video: true },
-                { name: "image101", w: 1500, h: 2000 },
                 { name: "image102", w: 2000, h: 1500 },
                 { name: "image103", w: 2000, h: 1500 },
                 { name: "image104", w: 1500, h: 2000 },
@@ -204,13 +203,13 @@ window.SLIDES = {
         },
         {
             folder: "2026-hq-office",
-            title: "2026",
-            subtitle: "HQ Office",
+            title: "Christian's Snaps",
             items: [
                 { name: "image102", w: 1500, h: 2000 },
                 { name: "image103", w: 1500, h: 2000 },
                 { name: "image104", w: 1500, h: 2000 },
                 { name: "image105", w: 1500, h: 2000 },
+                { name: "image120", w: 1500, h: 2000 },
                 { name: "image106", w: 1500, h: 2000 },
                 { name: "image107", w: 1500, h: 2000 },
                 { name: "image111", w: 2000, h: 1500 },
