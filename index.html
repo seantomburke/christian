@@ -181,91 +181,54 @@
     <script src="christian/slides.js?v=2026-12-10"></script>
     <script src="christian/layout.js?v=2026-12-10"></script>
 
-    <iframe src="christian/silence.mp3" allow="autoplay" id="audio-frame" style="display: none"></iframe>
-
     <div id="audio-controls" style="position: fixed; top: 10px; left: 10px; z-index: 9999; background-color: rgba(0,0,0,0.7); padding: 5px; border-radius: 5px; display: flex; align-items: center; pointer-events: auto;  background-color: #0002">
         <button id="play-pause-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">▶️</button>
         <button id="mute-btn" style="margin-right: 10px; padding: 1px 3px; cursor: pointer; background: transparent; border: none;">🔊</button>
-        <input type="range" id="volume-control" min="0" max="1" step="0.1" value="0.25" style="cursor: pointer; accent-color: rgba(128, 128, 128, 0.5);">
-        <audio autoplay loop id="audio" preload="auto">
-            <source src="christian/house-i-used-to-call-home.mp3" type="audio/mp3" />
-        </audio>
+        <input type="range" id="volume-control" min="0" max="1" step="0.05" value="0.25" style="cursor: pointer; accent-color: rgba(128, 128, 128, 0.5);">
+        <!-- Soundtrack: Oasis, "Wonderwall" -->
+        <audio id="audio" loop preload="auto" src="christian/wonderwall.mp3"></audio>
     </div>
     <script>
-        // Audio control functionality
-        document.addEventListener('DOMContentLoaded', function() {
-            const audio = document.getElementById('audio');
-            const playPauseBtn = document.getElementById('play-pause-btn');
-            const volumeControl = document.getElementById('volume-control');
-            const muteBtn = document.getElementById('mute-btn');
-            
-            // Set initial volume
-            audio.volume = 0.25;
-            
-            // Play/Pause button functionality
-            playPauseBtn.addEventListener('click', function() {
-                if (audio.paused) {
-                    audio.play();
-                    playPauseBtn.textContent = '⏸️';
-                } else {
-                    audio.pause();
-                    playPauseBtn.textContent = '▶️';
-                }
-            });
-            
-            // Volume control functionality
-            volumeControl.addEventListener('input', function() {
-                audio.volume = this.value;
-                // Update mute button based on volume
-                if (this.value == 0) {
-                    muteBtn.textContent = '🔇';
-                    audio.muted = true;
-                } else {
-                    muteBtn.textContent = '🔊';
-                    audio.muted = false;
-                }
-            });
-            
-            // Mute/Unmute button functionality
-            muteBtn.addEventListener('click', function() {
-                if (audio.muted) {
-                    audio.muted = false;
-                    muteBtn.textContent = '🔊';
-                    volumeControl.value = audio.volume;
-                } else {
-                    audio.muted = true;
-                    muteBtn.textContent = '🔇';
-                    volumeControl.value = 0;
-                }
-            });
-            
-            // Update button text if autoplay is blocked
-            audio.addEventListener('play', function() {
-                playPauseBtn.textContent = '⏸️';
-            });
-            
-            audio.addEventListener('pause', function() {
-                playPauseBtn.textContent = '▶️';
-            });
-        });
-    </script>
-    <script>
-        // Force autoplay on page load
-        window.addEventListener('load', function() {
+        (function () {
             var audio = document.getElementById('audio');
-            audio.play().catch(function(error) {
-                console.log('Autoplay prevented: ' + error);
-                // Add click or keypress event listeners to enable audio on user interaction
-                function playAudio() {
-                    audio.play();
-                    document.removeEventListener('click', playAudio);
-                    document.removeEventListener('keydown', playAudio);
-                }
-                
-                document.addEventListener('click', playAudio, { once: true });
-                document.addEventListener('keydown', playAudio, { once: true });
+            var playPauseBtn = document.getElementById('play-pause-btn');
+            var muteBtn = document.getElementById('mute-btn');
+            var volumeControl = document.getElementById('volume-control');
+            var started = false;
+
+            function applyVolume() {
+                audio.volume = parseFloat(volumeControl.value);
+                muteBtn.textContent = (audio.muted || audio.volume === 0) ? '🔇' : '🔊';
+            }
+            function play() {
+                started = true;
+                audio.play().catch(function (error) { console.log('Soundtrack could not start: ' + error); });
+            }
+            applyVolume();
+
+            playPauseBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (audio.paused) play(); else audio.pause();
             });
-        });
+            volumeControl.addEventListener('input', function () { audio.muted = false; applyVolume(); });
+            muteBtn.addEventListener('click', function (e) { e.stopPropagation(); audio.muted = !audio.muted; applyVolume(); });
+            audio.addEventListener('play', function () { playPauseBtn.textContent = '⏸️'; });
+            audio.addEventListener('pause', function () { playPauseBtn.textContent = '▶️'; });
+
+            // Try to start right away; browsers usually wait for the visitor to interact,
+            // so also start on the first tap or key press (unless the play button was used)
+            window.addEventListener('load', function () {
+                audio.play().then(function () { started = true; }).catch(function () {});
+            });
+            function firstGesture(e) {
+                if (e.target && e.target.closest && e.target.closest('#audio-controls')) return;
+                document.removeEventListener('pointerdown', firstGesture, true);
+                document.removeEventListener('keydown', firstGesture, true);
+                if (!started) play();
+            }
+            document.addEventListener('pointerdown', firstGesture, true);
+            document.addEventListener('keydown', firstGesture, true);
+        })();
     </script>
 
     <div class="hint">
