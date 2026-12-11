@@ -238,14 +238,5 @@ window.SLIDES = {
                 { name: "image35", w: 769, h: 1024 },
             ],
         },
-        {
-            // The same Live Photo twice, looping: the closing message's "had to post it twice"
-            folder: "encore",
-            title: "Pic so good had to post it twice",
-            items: [
-                { name: "image1", w: 1500, h: 2000, video: true, loop: true },
-                { name: "image1", w: 1500, h: 2000, video: true, loop: true },
-            ],
-        },
     ],
 };

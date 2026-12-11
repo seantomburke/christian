@@ -18,7 +18,7 @@
     var VIEW_W = 1920, VIEW_H = 1080;  // what impress shows of one scale unit (its default size)
     var MARGIN = 1.08;         // breathing room around a block in its overview
     var PILL = { w: 640, h: 160 };            // section title box (CSS px)
-    var CLOSING_PILL = { w: 1100, h: 380 };    // closing message box (CSS px)
+    var CLOSING_PILL = { w: 1100, h: 900 };    // closing message box (CSS px)
     var INTRO = { w: 800, h: 640, scale: 10 };
 
     var data = window.SLIDES;
