@@ -383,11 +383,22 @@
             });
 
             var entered = null;   // a tap re-enters the current slide: don't replay its clip then
+            var pending = null;
             window.addEventListener('impress:stepenter', function (e) {
-                update(e.target);
-                if (e.target === entered) return;
-                entered = e.target;
-                if (e.target.hasAttribute('data-video-name')) playClip(e.target);
+                var step = e.target;
+                clearTimeout(pending);
+                if (step !== entered && step.hasAttribute('data-video-name')) {
+                    entered = step;
+                    // Start the clip first; sharpen the photos once it plays, so their
+                    // downloads don't hold the clip up on a slow connection
+                    playClip(step);
+                    var go = function () { clearTimeout(pending); if (entered === step) update(step); };
+                    video.addEventListener('playing', go, { once: true });
+                    pending = setTimeout(go, 2500);
+                    return;
+                }
+                entered = step;
+                update(step);
             });
             window.addEventListener('impress:stepleave', function (e) {
                 entered = null;
