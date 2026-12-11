@@ -83,7 +83,6 @@ window.SLIDES = {
             title: "September 2025",
             subtitle: "Cabo San Lucas",
             items: [
-                { name: "image1", w: 2000, h: 1500, video: true },
                 { name: "image4", w: 2000, h: 1500, video: true },
                 { name: "image6", w: 2000, h: 1500 },
             ],
